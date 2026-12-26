@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agencia de Viajes Paisaje Mágico</title>
+
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 15px;
+            background-color: #ffffff;
+        }
+
+        .contenedor {
+            border: 3px solid #208060;
+            padding: 12px;
+            background-color: #ffffff;
+        }
+
+        /* CABECERA */
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        .logo-img {
+            width: 260px;
+            height: auto;
+        }
+
+        .titulo-cabecera {
+            font-size: 26px;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+        }
+
+        .avion-img {
+            width: 280px;
+            height: auto;
+        }
+
+        /* CUERPO PRINCIPAL */
+        .cuerpo {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 12px;
+        }
+
+        /* MENU */
+        .menu a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .menu button {
+            display: block;
+            width: 100%;
+            margin: 6px 0;
+            padding: 8px;
+            background-color: #b0e8d8;
+            border: 1px solid #208060;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .menu button:hover {
+            background-color: #70d0b8;
+        }
+
+        /* CONTENIDO */
+        .zona-contenido {
+            border: 2px solid #208060;
+            background-color: #dff8ee;
+            padding: 20px;
+            width: 100%;
+            max-width: 820px;
+            min-width: 0;
+            margin: 30px auto;
+        }
+
+        .columna-izq {
+            float: left;
+            width: 130px;
+            margin-top: 30px;
+        }
+
+        .boton-mas-fotos {
+            display: block;
+            margin-bottom: 35px;
+            padding: 8px 16px;
+            background-color: #b0e8d8;
+            border: 1px solid #208060;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .imagen-jeep {
+            display: block;
+            float: right;
+            width: calc(100% - 150px);
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* CARRITO DE COMPRAS */
+        .icono-compra {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: mover 2s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes mover {
+            0% {
+                transform: translateY(0px);
+            }
+
+            100% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .limpiar {
+            clear: both;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .cuerpo {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-img,
+            .avion-img {
+                width: 180px;
+            }
+
+            .titulo-cabecera {
+                font-size: 20px;
+            }
+
+            .zona-contenido {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+
+            .columna-izq,
+            .imagen-jeep {
+                float: none;
+                width: 100%;
+                margin-top: 0;
+                margin-bottom: 20px;
+            }
+
+            .imagen-jeep {
+                height: auto;
+                object-fit: contain;
+            }
+        }
+
+        /* CELULAR: CABECERA HORIZONTAL */
+        @media (max-width: 600px) {
+            body {
+                margin: 5px;
+            }
+
+            .contenedor {
+                padding: 7px;
+            }
+
+            .cabecera {
+                display: grid;
+                grid-template-columns: 1fr 2fr 1fr;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                text-align: center;
+            }
+
+            .logo-img {
+                width: 100%;
+                max-width: 75px;
+                height: auto;
+                justify-self: start;
+            }
+
+            .titulo-cabecera {
+                font-size: clamp(12px, 3.5vw, 17px);
+                text-align: center;
+                justify-self: center;
+            }
+
+            .avion-img {
+                width: 100%;
+                max-width: 75px;
+                height: auto;
+                justify-self: end;
+            }
+
+            .zona-contenido {
+                padding: 12px;
+            }
+
+            .columna-izq {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .boton-mas-fotos {
+                margin-bottom: 0;
+            }
+
+            .imagen-jeep {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                margin-bottom: 10px;
+            }
+
+            .icono-compra {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* CELULAR HORIZONTAL */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .cabecera {
+                display: grid;
+                grid-template-columns: 1fr 2fr 1fr;
+                align-items: center;
+                text-align: center;
+            }
+
+            .logo-img,
+            .avion-img {
+                width: 100%;
+                max-width: 100px;
+            }
+
+            .titulo-cabecera {
+                font-size: 18px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- CABECERA -->
+        <header class="cabecera">
+
+            <img src="img/logo.png" alt="Logotipo" class="logo-img">
+
+            <h1 class="titulo-cabecera">
+                AGENCIA DE VIAJES
+            </h1>
+
+            <img src="img/avion.png" alt="Avión" class="avion-img">
+
+        </header>
+
+        <!-- CUERPO -->
+        <div class="cuerpo">
+
+            <!-- MENU LATERAL -->
+            <nav class="menu">
+
+                <a href="index.html">
+                    <button>Inicio</button>
+                </a>
+
+                <a href="mision.html">
+                    <button>Mision y Vision</button>
+                </a>
+
+                <a href="objetivos.html">
+                    <button>Objetivos especificos</button>
+                </a>
+
+                <a href="historia.html">
+                    <button>Historia de Pereira y Armenia</button>
+                </a>
+
+                <a href="fotosArmenia.html">
+                    <button>fotos armenia</button>
+                </a>
+
+                <a href="fotosPereira.html">
+                    <button>Fotos pereira</button>
+                </a>
+
+                <a href="quienesSomos.html">
+                    <button>¿Quienes Somos?</button>
+                </a>
+
+                <a href="contactenos.html">
+                    <button>Contactenos</button>
+                </a>
+
+                <a href="ubicacion.html">
+                    <button>Ubicación</button>
+                </a>
+
+                <a href="video.html">
+                    <button>Video De Pereira y Armenia</button>
+                </a>
+
+            </nav>
+
+            <!-- CONTENIDO DE FOTOS ARMENIA -->
+            <main class="zona-contenido" x-data>
+
+                <div class="columna-izq">
+
+                    <a href="masFotos.html">
+                        <button class="boton-mas-fotos">
+                            Mas fotos
+                        </button>
+                    </a>
+
+                    <a href="compra.html">
+                        <img
+                            src="img/compra.png"
+                            alt="Carrito de compra"
+                            class="icono-compra"
+                        >
+                    </a>
+
+                </div>
+
+                <img
+                    src="img/jeep.png"
+                    alt="Jeep con bandera de Colombia"
+                    class="imagen-jeep"
+                >
+
+                <div class="limpiar"></div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
